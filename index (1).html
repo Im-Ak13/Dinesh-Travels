@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinesh Travels – Bus, Train, Flight and Room Booking</title>
+<style>
+:root{--navy:#0b3d5c;--sun:#ff7a1a;--sky:#e8f3fa;--ink:#1c2733;--muted:#5a6b7a;--line:#d5e1ea;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--sky)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+.bar{max-width:1080px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.4rem;text-decoration:none}.logo span{color:var(--sun)}
+nav a{text-decoration:none;padding:6px 12px;border-radius:99px;font-weight:500}
+nav a:hover{background:rgba(255,255,255,.15)}
+.hero{background:linear-gradient(180deg,var(--navy),#14597f);color:#fff;padding:48px 20px 120px;position:relative;overflow:hidden}
+.hero>div{max-width:1080px;margin:auto}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:0 0 10px;animation:rise .8s both}
+.hero p{max-width:50ch;opacity:.9;animation:rise .8s .15s both}
+.sky{position:absolute;inset:0;pointer-events:none}
+.plane{position:absolute;top:30px;left:-80px;font-size:2.4rem;animation:fly 14s linear infinite}
+.bus{position:absolute;bottom:10px;left:-80px;font-size:2.2rem;animation:drive 18s linear infinite}
+.road{position:absolute;bottom:0;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#fff 0 30px,transparent 30px 60px),#09293d;opacity:.5;animation:dash 2s linear infinite}
+@keyframes fly{to{transform:translate(calc(100vw + 160px),-30px)}}
+@keyframes drive{to{transform:translateX(calc(100vw + 160px))}}
+@keyframes dash{to{background-position:60px 0,0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+main{max-width:1080px;margin:-90px auto 0;padding:0 20px 40px;position:relative}
+.box{background:var(--card);border-radius:10px;box-shadow:0 10px 30px rgba(11,61,92,.18);padding:20px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{flex:1;min-width:90px;padding:10px;border:2px solid var(--line);background:#fff;border-radius:8px;font:600 1rem inherit;cursor:pointer;transition:.2s}
+.tabs button[aria-selected="true"]{background:var(--sun);border-color:var(--sun);color:#fff;transform:translateY(-2px)}
+.form{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end}
+label{font-size:.85rem;font-weight:600;color:var(--muted)}
+input,select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);background:#fff}
+.btn{background:var(--navy);color:#fff;border:0;padding:11px 22px;border-radius:6px;font:700 1rem inherit;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--sun);transform:translateY(-2px)}
+.chips{margin-top:12px;font-size:.9rem;color:var(--muted)}
+.chips button{margin:4px 6px 0 0;border:1px solid var(--line);background:var(--sky);padding:4px 12px;border-radius:99px;cursor:pointer;font:inherit}
+.chips button:hover{background:var(--sun);color:#fff}
+#res{margin-top:20px;display:grid;gap:12px}
+.r{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--sun);border-radius:8px;padding:14px 18px;animation:pop .4s both}
+.r h3{margin:0;font-size:1.05rem}.r p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.price{font-weight:800;font-size:1.3rem;color:var(--navy);text-align:right}
+h2{color:var(--navy);font-size:1.8rem;margin:44px 0 12px}
+.svc,.off{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc div{background:#fff;border-radius:8px;padding:22px;text-align:center;transition:.25s;border:1px solid var(--line)}
+.svc div:hover{transform:translateY(-6px);box-shadow:0 8px 0 var(--sun)}
+.svc i{font-style:normal;font-size:2.4rem;display:block}
+.off{grid-template-columns:repeat(3,1fr)}
+.off div{background:var(--navy);color:#fff;border-radius:8px;padding:22px;transition:.25s}
+.off div:hover{transform:rotate(-1deg) scale(1.02)}
+.off b{display:block;font-size:2rem;color:var(--sun)}
+.off code{background:var(--sun);color:#1c2733;font-weight:700;padding:2px 10px;border-radius:4px}
+.contact{background:#fff;border-radius:8px;padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.contact b{display:block;color:var(--navy)}
+footer{text-align:center;padding:22px;background:var(--navy);color:#fff;font-size:.9rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.on{display:flex}
+.modal>div{background:#fff;border-radius:10px;padding:24px;max-width:400px;width:100%;animation:pop .3s both}
+.modal h3{margin:0 0 6px;color:var(--navy)}
+.tick{font-size:3rem;text-align:center;animation:pop .5s both}
+@media(max-width:800px){.form{grid-template-columns:1fr 1fr}.svc{grid-template-columns:1fr 1fr}.off,.contact{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#">Dinesh <span>Travels</span></a>
+<nav><a href="#services">Services</a><a href="#offers">Offers</a><a href="#contact">Contact</a></nav></div></header>
+
+<section class="hero"><div class="sky"><div class="plane">✈️</div><div class="bus">🚌</div><div class="road"></div></div>
+<div><h1>Book your journey with Dinesh Travels</h1><p>Bus, train, flight and hotel room bookings in one place. Simple prices and friendly support.</p></div></section>
+
+<main>
+<div class="box">
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="form" id="form"></div>
+ <div class="chips" id="chips"></div>
+ <div id="res" aria-live="polite"></div>
+</div>
+
+<h2 id="services">Our services</h2>
+<div class="svc">
+ <div><i>🚌</i><b>Bus tickets</b><br>AC, sleeper and seater</div>
+ <div><i>🚆</i><b>Train tickets</b><br>All classes, all routes</div>
+ <div><i>✈️</i><b>Flight tickets</b><br>Domestic and international</div>
+ <div><i>🏨</i><b>Room booking</b><br>Budget to premium stays</div>
+</div>
+
+<h2 id="offers">Offers</h2>
+<div class="off">
+ <div><b>15% off</b>On your first bus booking.<br><code>BUS15</code></div>
+ <div><b>₹500 off</b>On flights above ₹4,000.<br><code>FLY500</code></div>
+ <div><b>Stay 2, pay 1</b>On selected rooms, weekdays only.<br><code>STAY2</code></div>
+</div>
+
+<h2 id="contact">Contact us</h2>
+<div class="contact">
+ <div><b>Address</b>Dinesh Travels, Main Road, [Your town, PIN]</div>
+ <div><b>Phone / WhatsApp</b>+91 98765 43210</div>
+ <div><b>Email</b>bookings@dineshtravels.example</div>
+</div>
+</main>
+<footer>© 2026 Dinesh Travels. Sample prices for demonstration.</footer>
+
+<div class="modal" id="m"><div id="mb"></div></div>
+
+<script>
+var T={
+Bus:{ico:"🚌",f:[["From","from","Chennai"],["To","to","Bengaluru"],["Date","date"],["Passengers","n","1"]],
+ d:[["Orange Express AC Sleeper","21:30 → 05:00 · 7h 30m",950],["Sri Murugan Seater","22:15 → 06:15 · 8h",620],["Kaveri Volvo Multi-axle","23:00 → 06:30 · 7h 30m",1100]]},
+Train:{ico:"🚆",f:[["From","from","Chennai"],["To","to","Madurai"],["Date","date"],["Class","cls","Sleeper"]],
+ d:[["Vaigai Express","13:50 → 21:30 · 7h 40m",420],["Pandian Express","21:20 → 05:55 · 8h 35m",390],["Tejas Express","06:00 → 12:40 · 6h 40m",1350]]},
+Flight:{ico:"✈️",f:[["From","from","Chennai"],["To","to","Delhi"],["Date","date"],["Passengers","n","1"]],
+ d:[["IndiGo 6E-2041","06:10 → 08:55 · 2h 45m · Non-stop",5200],["Air India AI-440","09:30 → 12:20 · 2h 50m · Non-stop",6100],["Vistara UK-832","18:45 → 21:35 · 2h 50m · Non-stop",6900]]},
+Rooms:{ico:"🏨",f:[["City","from","Goa"],["Check-in","date"],["Check-out","date2"],["Guests","n","2"]],
+ d:[["Seaside Budget Inn","Free breakfast · 1 km from beach · per night",1400],["Palm Grove Hotel","Pool, Wi-Fi, AC · per night",2900],["Royal Orchid Resort","5-star, spa, sea view · per night",6800]]}
+};
+var routes={Bus:["Chennai|Bengaluru","Chennai|Coimbatore","Madurai|Chennai"],Train:["Chennai|Madurai","Chennai|Delhi","Coimbatore|Chennai"],Flight:["Chennai|Delhi","Chennai|Mumbai","Chennai|Dubai"],Rooms:["Goa","Ooty","Munnar"]};
+var mode="Bus",today=new Date().toISOString().slice(0,10);
+var tabs=document.getElementById("tabs"),form=document.getElementById("form"),res=document.getElementById("res"),chips=document.getElementById("chips");
+function show(){
+ tabs.innerHTML="";Object.keys(T).forEach(function(k){var b=document.createElement("button");b.textContent=T[k].ico+" "+k;b.setAttribute("role","tab");b.setAttribute("aria-selected",k===mode);b.onclick=function(){mode=k;res.innerHTML="";show()};tabs.appendChild(b)});
+ form.innerHTML=T[mode].f.map(function(f){var t=f[1].indexOf("date")==0?"date":(f[1]=="n"?"number":"text");
+  return '<label>'+f[0]+'<input id="f_'+f[1]+'" type="'+t+'" value="'+(f[2]||(t=="date"?today:""))+'"'+(t=="number"?' min="1" max="9"':"")+'></label>'}).join("")+'<button class="btn" id="go">Search</button>';
+ chips.innerHTML="Popular: ";routes[mode].forEach(function(r){var b=document.createElement("button");b.textContent=r.replace("|"," → ");b.onclick=function(){var p=r.split("|");document.getElementById("f_from").value=p[0];if(p[1])document.getElementById("f_to").value=p[1];search()};chips.appendChild(b)});
+ document.getElementById("go").onclick=search;
+}
+function v(id){var e=document.getElementById("f_"+id);return e?e.value:""}
+function search(){
+ var n=Math.max(1,+v("n")||1),t=mode=="Rooms"?v("from"):v("from")+" → "+v("to");
+ if(!v("from")){res.innerHTML="<p>Please fill in the details to search.</p>";return}
+ res.innerHTML="<h3 style='margin:0;color:var(--navy)'>"+t+" · "+v("date")+"</h3>"+T[mode].d.map(function(d,i){
+  var p=d[2]*n;return '<div class="r" style="animation-delay:'+i*.1+'s"><div><h3>'+d[0]+'</h3><p>'+d[1]+'</p></div><div><div class="price">₹'+p.toLocaleString("en-IN")+'</div><button class="btn" data-i="'+i+'">Book</button></div></div>'}).join("");
+ res.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){book(T[mode].d[b.dataset.i],t,n)}});
+}
+function book(d,t,n){
+ var m=document.getElementById("m"),mb=document.getElementById("mb");
+ mb.innerHTML='<h3>Confirm booking</h3><p>'+d[0]+'<br>'+t+'<br><b>Total: ₹'+(d[2]*n).toLocaleString("en-IN")+'</b></p><label>Your name<input id="bn"></label><br><label>Phone number<input id="bp" type="tel"></label><p id="er" style="color:#b3261e;margin:6px 0"></p><button class="btn" id="cf">Confirm</button> <button class="btn" id="cl" style="background:#888">Cancel</button>';
+ m.classList.add("on");
+ document.getElementById("cl").onclick=function(){m.classList.remove("on")};
+ document.getElementById("cf").onclick=function(){
+  var a=document.getElementById("bn").value.trim(),p=document.getElementById("bp").value.trim();
+  if(!a||p.length<10){document.getElementById("er").textContent="Enter your name and a 10-digit phone number.";return}
+  mb.innerHTML='<div class="tick">✅</div><h3 style="text-align:center">Booking confirmed</h3><p style="text-align:center">Thank you, '+a+'.<br>Booking ID: <b>DT'+Math.floor(100000+Math.random()*900000)+'</b><br>We will call you on '+p+'.</p><button class="btn" id="cl2" style="width:100%">Close</button>';
+  document.getElementById("cl2").onclick=function(){m.classList.remove("on")};
+ };
+}
+show();
+</script>
+</body>
+</html>
