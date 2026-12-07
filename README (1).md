@@ -2,7 +2,7 @@
 
 A travel booking website for Dinesh Travels. Customers can search and book **bus, train, flight and hotel room** tickets from one page.
 
-**Live site:** https://YOUR-USERNAME.github.io/dinesh-travels/
+**Live site:** https://Im-Ak13.github.io/dinesh-travels/
 
 ## Features
 
@@ -32,7 +32,7 @@ A travel booking website for Dinesh Travels. Customers can search and book **bus
 1. Upload `index.html` and `README.md` to a public repository.
 2. Go to **Settings → Pages**.
 3. Set Branch to `main` and folder to `/ (root)`, then click **Save**.
-4. Open `https://YOUR-USERNAME.github.io/dinesh-travels/` after about 2 minutes.
+4. Open `https://Im-Ak13.github.io/dinesh-travels/` after about 2 minutes.
 
 ## How to edit
 
